@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TTD Accommodation Autofill</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="hdr">
+    <h1>TTD Accommodation Autofill</h1>
+    <p>Independent personal utility; not affiliated with TTD.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>General Details</h2>
+      <div id="generalForm" class="grid"></div>
+      <p class="hint">Saved automatically on this browser only.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Occupant Profiles</h2>
+        <button id="addProfileBtn" type="button" class="btn small">+ Add</button>
+      </div>
+      <form id="profileEditor" class="editor" hidden>
+        <h3 id="editorTitle">New profile</h3>
+        <div id="profileFields" class="grid"></div>
+        <div class="row">
+          <button id="saveProfileBtn" type="submit" class="btn small primary">Save profile</button>
+          <button id="cancelProfileBtn" type="button" class="btn small">Cancel</button>
+        </div>
+      </form>
+      <ul id="profileList" class="plist"></ul>
+      <p id="emptyProfiles" class="hint">No profiles yet. Click “+ Add”.</p>
+    </section>
+
+    <section class="card">
+      <h2>Backup</h2>
+      <div class="row">
+        <button id="exportBtn" type="button" class="btn small">Export JSON</button>
+        <button id="importToggleBtn" type="button" class="btn small">Import JSON</button>
+      </div>
+      <div id="importPanel" hidden>
+        <textarea id="importText" rows="5" spellcheck="false" placeholder="Paste backup JSON here, or load a file…"></textarea>
+        <div class="row">
+          <button id="importFileBtn" type="button" class="btn small">Load file…</button>
+          <button id="importApplyBtn" type="button" class="btn small primary">Validate &amp; import</button>
+        </div>
+        <input id="importFile" type="file" accept="application/json,.json" hidden>
+      </div>
+      <p class="hint">Backup files contain your personal details. Keep them private.</p>
+    </section>
+
+    <section id="reportCard" class="card" hidden>
+      <h2 id="reportTitle">Result</h2>
+      <div id="reportBody"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div id="status" class="status" role="status">Ready.</div>
+    <div class="actions">
+      <button id="fillGeneralBtn" type="button" class="btn primary">Autofill General Details</button>
+      <button id="fillProfileBtn" type="button" class="btn primary">Autofill Selected Profile</button>
+      <button id="inspectBtn" type="button" class="btn ghost">Inspect Fields</button>
+    </div>
+  </footer>
+
+  <script src="fieldmap.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
